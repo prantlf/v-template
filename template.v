@@ -325,8 +325,16 @@ fn scan_template(source string) !([]TemplatePart, bool) {
 fn try_add_literal[T](mut parts []T, source string, start int, stop int) {
 	len := stop - start
 	if len > 0 {
-		short_lit := d.shorten_within(source, start, stop)
-		d.log('create literal "%s" at %d, length %d', short_lit, start, len)
+		// V compiler failed:
+		// type checker found 3 error(s):
+		// cannot use `string` as argument 2 to `d.log`; expected `voidptr`
+		// cannot use `int` as argument 3 to `d.log`; expected `voidptr`
+		// cannot use `int` as argument 4 to `d.log`; expected `voidptr`
+		// d.log('create literal "%s" at %d, length %d', short_lit, start, len)
+		if d.is_enabled() {
+			short_lit := d.shorten_within(source, start, stop)
+			d.log_str('create literal "${short_lit}" at ${start}, length ${len}')
+		}
 		parts << Literal{
 			start: start
 			len:   len
