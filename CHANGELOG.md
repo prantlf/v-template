@@ -1,5 +1,12 @@
 # Changes
 
+## [0.5.1](https://github.com/prantlf/v-template/compare/v0.5.0...v0.5.1) (2026-12-15)
+
+### Bug Fixes
+
+* Work around bugs in variadic arguments in V ([3139e25](https://github.com/prantlf/v-template/commit/3139e25d9d274c3222b04840b9b5baad1f640f6c))
+* Work around bugs in V in creating typed arguments on the fly ([3f33437](https://github.com/prantlf/v-template/commit/3f3343701779aee282be3977bfb70ac1eb454bae))
+
 ## [0.5.0](https://github.com/prantlf/v-template/compare/v0.4.4...v0.5.0) (2026-07-18)
 
 ### Features
